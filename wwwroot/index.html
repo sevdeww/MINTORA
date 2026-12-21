@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stok Yönetim Sistemi</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+      body {
+    background: #f5faf7;
+    color: #34483e;
+}
+
+      .layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+     .sidebar {
+    width: 245px;
+    background: #B9DDC9;
+    color: #244C39;
+    padding: 28px 18px;
+}
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 42px;
+        }
+
+        .logo span {
+            color: #69a5ff;
+        }
+
+        .menu-title {
+            color: #8996ad;
+            font-size: 11px;
+            margin: 25px 12px 12px;
+            letter-spacing: 1px;
+        }
+.menu a {
+    display: block;
+    color: #315B43;
+    text-decoration: none;
+    padding: 13px 12px;
+    margin-bottom: 7px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+       
+        
+
+        .menu a.active,
+        .menu a:hover {
+    background: #8FC5A5;
+    color: #183D2A;
+}
+        
+
+.main {
+    flex: 1;
+    padding: 32px;
+    min-width: 0;
+}
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+        }
+
+        .topbar p {
+            color: #8992a3;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .profile {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+      .stats   {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            box-shadow: 0 3px 15px rgba(30, 50, 80, .04);
+        }
+
+        .card p {
+            color: #8992a3;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .card h2 {
+            font-size: 27px;
+        }
+
+        .card small {
+            display: block;
+            color: #8992a3;
+            margin-top: 10px;
+        }
+
+       .content-grid {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 20px;
+}
+
+        .section {
+            background: white;
+            border-radius: 13px;
+            padding: 23px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 10px;
+        }
+
+        .section-header h3 {
+            font-size: 17px;
+        }
+
+        .section-header a {
+            color: #3979d9;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 430px;
+        }
+
+        th, td {
+            padding: 15px 10px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 13px;
+        }
+
+        th {
+            color: #8992a3;
+            font-weight: normal;
+        }
+
+        .status {
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            background: #e2f7eb;
+            color: #21864a;
+        }
+
+        .warning {
+            background: #fff0dc;
+            color: #bd781c;
+        }
+
+        .alert {
+            padding: 15px;
+            background: #fff7eb;
+            border-left: 4px solid #f0a43b;
+            border-radius: 7px;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .alert strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .category {
+            padding: 14px 0;
+            border-bottom: 1px solid #edf0f5;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        @media (max-width: 1000px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .sidebar {
+                width: 75px;
+                padding: 20px 8px;
+            }
+
+            .logo {
+                font-size: 12px;
+                text-align: center;
+            }
+
+            .menu a {
+                font-size: 0;
+                text-align: center;
+            }
+
+            .menu a:first-letter {
+                font-size: 19px;
+            }
+
+            .menu-title {
+                font-size: 9px;
+                text-align: center;
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .main {
+                padding: 18px 12px;
+            }
+
+            .stats {
+                gap: 10px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .card h2 {
+                font-size: 21px;
+            }
+
+            .topbar h1 {
+                font-size: 19px;
+            }
+        }
+        /* Ürün formu */
+.product-form {
+    display: none;
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    border: 1px solid #dcece2;
+}
+
+.product-form h3 {
+    margin-bottom: 20px;
+    color: #315b43;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #496653;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px;
+    border: 1px solid #d5e5da;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #75ad89;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.cancel-btn {
+    background: #edf3ef;
+    color: #496653;
+}
+
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Form butonları */
+.form-actions button {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Kaydet butonu */
+#urunKaydetButonu {
+    background: #8FC5A5;
+    color: #183D2A;
+}
+
+#urunKaydetButonu:hover {
+    background: #75B58F;
+}
+
+/* İptal butonu */
+.form-actions .cancel-btn {
+    background: #edf3ef;
+    color: #496653;
+}
+
+.form-actions .cancel-btn:hover {
+    background: #dce9df;
+}
+/* Tablo işlem butonları */
+.edit-btn,
+.delete-btn {
+    padding: 8px 13px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 2px;
+    transition: 0.2s;
+}
+
+.edit-btn {
+    background: #dcefe3;
+    color: #315b43;
+}
+
+.edit-btn:hover {
+    background: #b9ddc9;
+}
+
+.delete-btn {
+    background: #fbe5e5;
+    color: #a33b3b;
+}
+
+.delete-btn:hover {
+    background: #f3cccc;
+}
+/* Mobil uyumluluk */
+@media (max-width: 768px) {
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main {
+        padding: 12px;
+    }
+
+}
+    </style>
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">
+    MINTORA
+         </div>
+
+        <div class="menu-title">ANA MENÜ</div>
+
+        <nav class="menu">
+            <a href="#" class="active">▦　Genel Bakış</a>
+            <a href="#urunler">▤　Ürünler</a>
+            <a href="#kategoriler">▣　Kategoriler</a>
+            <a href="#uyarilar">⚠　Kritik Stok</a>
+        </nav>
+
+        <div class="menu-title">SİSTEM</div>
+        <nav class="menu">
+            <a href="#">⚙　Ayarlar</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Genel Bakış</h1>
+                <p>Stok yönetim panelinize hoş geldiniz.</p>
+            </div>
+            <div class="profile">Yönetici</div>
+        </header>
+
+        <section class="stats">
+    <div class="card">
+        <p>Toplam Ürün</p>
+        <h2 id="toplamUrun">0</h2>
+        <small>Kayıtlı ürün sayısı</small>
+    </div>
+
+    <div class="card">
+        <p>Toplam Kategori</p>
+        <h2 id="toplamKategori">0</h2>
+        <small>Tanımlı kategoriler</small>
+    </div>
+
+    <div class="card">
+        <p>Toplam Stok</p>
+        <h2 id="toplamStok">0</h2>
+        <small>Depodaki ürün adedi</small>
+    </div>
+
+    <div class="card">
+        <p>Kritik Stok</p>
+        <h2 id="kritikStok">0</h2>
+        <small>Kontrol edilmesi gerekenler</small>
+    </div>
+</section>
+
+        <div class="content-grid">
+
+            <section class="section" id="urunler">
+              <div class="section-header">
+    <h3>Son Eklenen Ürünler</h3>
+    <button onclick="urunFormunuGoster()">+ Ürün Ekle</button>
+</div>
+<div id="urunFormu" class="product-form">
+
+    <h3 id="formBasligi">Yeni Ürün Ekle</h3>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label for="urunAdi">Ürün Adı</label>
+            <input type="text" id="urunAdi" placeholder="Örn: Kablosuz Klavye">
+        </div>
+
+        <div class="form-group">
+            <label for="aciklama">Ürün Açıklaması</label>
+            <input type="text" id="aciklama" placeholder="Ürün hakkında kısa bilgi">
+        </div>
+
+        <div class="form-group">
+            <label for="fiyat">Fiyat (TL)</label>
+            <input type="number" id="fiyat" placeholder="Örn: 500">
+        </div>
+
+        <div class="form-group">
+            <label for="stokMiktari">Stok Miktarı</label>
+            <input type="number" id="stokMiktari" placeholder="Örn: 20">
+        </div>
+
+        <div class="form-group">
+            <label for="kategoriId">Kategori</label>
+            <select id="kategoriId">
+                <option value="">Kategori seçin</option>
+                <option value="1">Bilgisayar Aksesuarları</option>
+                <option value="2">Ekranlar</option>
+                <option value="3">Depolama Ürünleri</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="form-actions">
+        <button id="urunKaydetButonu" onclick="urunEkle()">Kaydet</button>
+        <button class="cancel-btn" onclick="urunFormunuGizle()">İptal</button>
+    </div>
+
+</div>
+           <table id="urunTablosu">
+    <thead>
+        <tr>
+            <th>Ürün Adı</th>
+            <th>Açıklama</th>
+            <th>Fiyat</th>
+            <th>Stok</th>
+            <th>Durum</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr>
+            <td colspan="6">Ürünler yükleniyor...</td>
+        </tr>
+    </tbody>
+</table>
+            </section>
+
+         <section class="section" id="uyarilar">
+    <div class="section-header">
+        <h3>Stok Uyarıları</h3>
+    </div>
+
+    <div id="kritikUrunListesi">
+        <p>Kritik stoklar kontrol ediliyor...</p>
+    </div>
+
+    <p style="color:#8992a3; font-size:12px;">
+        Kritik seviye: 5 adet ve altı
+    </p>
+</section>
+
+           <section class="section" id="kategoriler">
+    <div class="section-header">
+        <h3>Ürün Kategorileri</h3>
+    </div>
+
+    <div id="kategoriListesi">
+        <p>Kategoriler yükleniyor...</p>
+    </div>
+</section>
+
+        </div>
+    </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

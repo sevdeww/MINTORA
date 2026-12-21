@@ -1,0 +1,6 @@
+@StokYonetimAPI_HostAddress = http://localhost:5015
+
+GET {{StokYonetimAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
